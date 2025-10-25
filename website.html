@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Game Letter</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffd6d6, #ffeaea);
+  font-family: 'Poppins', sans-serif;
+  user-select: none;
+}
+
+#start-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: rgba(255, 200, 200, 0.85);
+  cursor: pointer;
+  text-align: center;
+}
+
+.start-content h1 {
+  font-size: 3rem;
+  color: #ff4d4d;
+  margin: 0;
+}
+
+.start-content p {
+  font-size: 1.2rem;
+  color: #a84d4d;
+  margin-top: 10px;
+}
+
+#game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: none;
+}
+
+.heart {
+  position: absolute;
+  font-size: 2rem;
+  color: #ff4d4d;
+  cursor: pointer;
+  opacity: 0.9;
+  animation: floatUp 3.5s ease-in-out forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-150px); opacity: 0; }
+}
+
+#timer, #score {
+  position: fixed;
+  top: 15px;
+  background: white;
+  padding: 8px 15px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.15);
+  font-weight: 600;
+}
+
+#timer { left: 15px; }
+#score { right: 15px; }
+
+/* message container */
+#message-box {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.5);
+  flex-direction: column;
+  padding: 20px;
+}
+
+/* present box */
+#present-box {
+  width: 150px;
+  height: 120px;
+  position: relative;
+  background: transparent;
+  cursor: pointer;
+}
+
+.base {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 80%;
+  background: #ff8080;
+  border-radius: 0 0 8px 8px;
+}
+
+.lid {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 30%;
+  background: #ff9999;
+  border-radius: 6px 6px 0 0;
+  transform-origin: top center;
+  transition: transform 0.7s ease;
+}
+
+.base::before {
+  content: "";
+  position: absolute;
+  left: 48%;
+  top: 0;
+  width: 4%;
+  height: 100%;
+  background: #fff;
+}
+
+.open .lid {
+  transform: rotateX(150deg);
+}
+
+/* old parchment message scrollable */
+#old-message {
+  display: none;
+  margin-top: 25px;
+  animation: fadeIn 1s ease forwards;
+  max-width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.parchment {
+  background: #f5e3c3;
+  border: 2px solid #d9c7a2;
+  padding: 20px 25px;
+  border-radius: 6px;
+  font-family: 'Times New Roman', serif;
+  font-size: 1.1rem;
+  color: #3e2f1c;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  white-space: pre-wrap;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div id="start-screen">
+  <div class="start-content">
+    <h1>Tap to Start</h1>
+    <p>Click the hearts to reveal something</p>
+  </div>
+</div>
+
+<div id="game-container">
+  <div id="timer">30</div>
+  <div id="score">0 / 10</div>
+</div>
+
+<div id="message-box">
+  <div id="present-box">
+    <div class="lid"></div>
+    <div class="base"></div>
+  </div>
+
+  <div id="old-message">
+    <div class="parchment" id="message-content">
+To my dearest, Celestial, 
+
+I know I've been slacking off a lot, lately. I've made promises nga wala na fullfill. I've messed up big time, my love. Gahapon, we weren't okay and I told you I'd make it up to you today, and then we weren't still okay tas napun-an, langging nako. I didn't got to make it up to you because i fell asleep after sa vid. I'm not making this as a justification ha. I know things have piled up nimo/nato lately, and I get it if you're tired. I've seen and I know nga you've been carrying a lot. I know how hard it is for you na, I know youve considered a lot para nako, I know you feel like you"ve disrespected yourself many times tungod ani, and daghan pa. Kahibaw ko ana tanan, love. And everytime id think of that kay i want to help, assure you, make u feel better so bad. Pero sa kani gyud grabeha wala gyud nako nabuhat, bitaw love. I'm really sorry, im sincerely sorry. I take full accountability gyud ani, love. I made it feel like your feelings didnt matter, when what you wanted was for me to listen, not defend.
+
+Let's start ato pag gahapon, kay di jud ko btaw anang naay mabyaan nato duha. I appreciate you for being sooo understanding nako. For giving your time and energy diri sa akoa, my love. Nagka dili nata okay kato the time we were suppose to have was kinda wassted kay i kept on asking for a pic nimo(I know bati jud kaayo timing), that time ganahan nlng jud kaau ko mamarayg nimo ba, unya i didnt got to mind our time pud. I know in ato to kay it's shutting off in a way, unya lagy sayang gyud. 
+
+Next time, if the Lord allows. I'll make sure our time won't feel wasted na. I'll be more mindful sa time/moments nga naa ta, and I'll listen and connect more nimo. I value and I appreciate those little moments more than I show. You're important nako. The conclusion abt this one that i have in mind is like, i have to be more mindful, and that ill try my best sad gyud to read our room, that way things like that wouldnt happen, and also i think the best thing to do for me is really ask u what u want. next, sa kato i felt off. Kakita sad ko nga when na lowbat ko and then nawala kay mura tkag napasagdan. Kato na lowbat ko love, it was real. after i liked the photo my phone turned off, ga dalidali gyud btaw kog charge na ato ila lola, my love. Sa kana I also take full accountability, love. And I regret that it made you feel like that, please know that it wasnt my intention to do gyud btaw, langging nako. Ganiha I didnt know why i felt off, but like realizing it now, basig i was just jealous ba for reasons nga gamay ra(idk basin tungod ga screenshot ka tas ka dave, and that sa kana mura ka na okay unya kanang he liked you before rba in ana batia btaw love oi dili gyud btaw tawn ko seloso tas yea kana i got jealous lng pud guro, im sorry for feeling like that, and im sorry i couldnt understand what i was feeling right away). Sa kana, idk what to do when like mag selos btaw ko, unya even if i wanted to tell u why, ganiha wala jud ko kahibaw. I'm sorry. I shouldnt have made u feel like that gyud btaw tawn oi. The conclusion would be like siguro i should like lessen pud sa ako pag selos kay it isnt good, unya its unhealthy if in ana. I'll try to assess what i feel pud next time ha, sorry lablaab 
+
+Sige now, we go sa I promised you to make it up to you tas wala, It's hard kay i know i was at fault, it's hard kay oo i promised you, i really wanted to gyud btaw my love, but like i felt asleep gyud and gadungan nasad gyud ba, me not wanting to lose you, wako kahibaw unsa buhaton other than say sorry sa ako nabuhat, sa kato napafeel napud nko nimo sauna nga murag sauna, gadungna nagyud love, maong i agreed ato nga we should be calm sa before talking kay both of us werent okay nasad gyud. I'm sorry. Sa kani this big na already and even if i promise you i know nga lisud na, and i know it's so selfish if i ask for a chance napud, i know this dili nagyud nako sayangan, wala sa kani kahibaw nmn sad jud ko asa ko sayop, and if it was my intention i know i wouldnt have done it gyud. Next time, my love. If God allows, I'll try to likay sa mga butang that would make me do this nimo unintentionally, I really would be more mindful btaw gyud lablaab, I promise nimo og sa Ginoo. I will be more mindful 
+
+Ja, I know ive failed you, ive messed up big time, and I cant make it up to it dayun. I know ive hurt you--with my timing, my silence, my promises I couldn't keep. But please know that none of it came from not caring, it came from me not knowing how to handle things better. And I’m learning now, really. Next time, I’ll listen not just to your words, but to your silence too, because I’ve realized that sometimes, what you don’t say speaks louder than what you do. I’ll make sure our time together feels calm and meaningful, not wasted or rushed. I’ll also make sure that if ever I can’t reply or something goes wrong, you’ll never have to question if I still care. because you’ll feel it even without words. I’ll keep choosing to trust you, even when my emotions get loud, and I’ll learn to pause and talk to you gently instead of letting jealousy or confusion take over. You had every right to feel that way, love. I would’ve felt the same too 
+
+I know langging nga words cant fix everything, and i want u to know nga ill show it through actions that ive learned from every in ani nato. ILL LIVE MY APOLOGY, not just say it. I’ll do better, not out of fear of losing you, but because you make me want to be better and that this(fixing/reconciliation) is something the the Lord wants. you’ve given me so much understanding. If the Lord allows, I’ll make sure we grow stronger, not perfect, but patient, honest, and and faith. You’ll never have to wonder if you’re loved, because I’ll make sure you feel it in the quiet moments too. Please too nga kani tanan isnt just words that im saying to make u feel better, know nga kani tanan i really would apply it nato. I'll be better, my love. I love you. You're so dear to me. I love you so much, ja. and i promise to look for ways thata you'll feel it, not just by receiving "i love you's" Thank you, my love. 
+
+missing and loving and caring and hoping and having faith 
+
+-Tods.
+    </div>
+  </div>
+</div>
+
+<script>
+const startScreen = document.getElementById('start-screen');
+const gameContainer = document.getElementById('game-container');
+const timerDisplay = document.getElementById('timer');
+const scoreDisplay = document.getElementById('score');
+const messageBox = document.getElementById('message-box');
+const presentBox = document.getElementById('present-box');
+const oldMessage = document.getElementById('old-message');
+
+let score = 0;
+let timer = 30;
+let gameInterval, spawnInterval;
+
+startScreen.addEventListener('click', startGame);
+
+function startGame() {
+  startScreen.style.display = 'none';
+  gameContainer.style.display = 'block';
+  score = 0;
+  timer = 30;
+  scoreDisplay.textContent = `${score} / 10`;
+  timerDisplay.textContent = timer;
+
+  spawnInterval = setInterval(spawnHeart, 800);
+  gameInterval = setInterval(updateTimer, 1000);
+}
+
+function spawnHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.textContent = '❤';
+  heart.style.left = Math.random() * (window.innerWidth - 50) + 'px';
+  heart.style.top = Math.random() * (window.innerHeight - 150) + 'px';
+
+  heart.addEventListener('click', () => {
+    score++;
+    heart.remove();
+    scoreDisplay.textContent = `${score} / 10`;
+    if (score >= 10) endGame(true);
+  });
+
+  gameContainer.appendChild(heart);
+  setTimeout(() => heart.remove(), 3500);
+}
+
+function updateTimer() {
+  timer--;
+  timerDisplay.textContent = timer;
+  if (timer <= 0) endGame(false);
+}
+
+function endGame(won) {
+  clearInterval(gameInterval);
+  clearInterval(spawnInterval);
+  document.querySelectorAll('.heart').forEach(h => h.remove());
+
+  if (won) {
+    showPresent();
+  } else {
+    showFail();
+  }
+}
+
+function showFail() {
+  messageBox.style.display = 'flex';
+  messageBox.innerHTML = `
+    <div style="background:white;padding:25px 35px;border-radius:10px;text-align:center;">
+      <h2>Try again, Neal's peanut</h2>
+      <button style="margin-top:15px;padding:8px 20px;background:#ff8080;color:white;border:none;border-radius:6px;cursor:pointer;"
+      onclick="location.reload()">Retry</button>
+    </div>
+  `;
+}
+
+function showPresent() {
+  messageBox.style.display = 'flex';
+  presentBox.style.display = 'block';
+  oldMessage.style.display = 'none';
+  presentBox.classList.remove('open');
+
+  presentBox.onclick = () => {
+    presentBox.classList.add('open');
+    setTimeout(() => {
+      presentBox.style.display = 'none';
+      oldMessage.style.display = 'block';
+    }, 800);
+  };
+}
+</script>
+
+</body>
+</html>
